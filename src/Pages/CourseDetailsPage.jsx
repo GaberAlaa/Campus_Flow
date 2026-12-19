@@ -9,10 +9,11 @@ import {formatDueDate, isOverdue} from "../utils/formatDate";
 
 function CourseDetailsPage() {
   const {courseId} = useParams();
-  const {courses, tasks, loading, error, changeTaskStatus} = useData();
+  const {courses, tasks, loading, error, editTask} = useData();
+  const changeStatus = (id, status) => editTask(id, {status});
 
   if (loading) return <Loader message="Loading course..." />;
-  if (error) return <ErrorMessage message={error} />;
+  if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />;
 
   // URL params are text, so compare as numbers
   const course = courses.find((c) => Number(courseId) === c.id);
@@ -56,7 +57,7 @@ function CourseDetailsPage() {
 
       <h2 className="h5 mb-3">Tasks</h2>
       {courseTasks.length === 0 ? (
-        <div className="alert alert-light border">This course has no tasks yet.</div>
+        <div className="border rounded p-3 text-body-secondary">This course has no tasks yet.</div>
       ) : (
         <ul className="list-group">
           {courseTasks.map((task) => (
@@ -75,7 +76,7 @@ function CourseDetailsPage() {
                   <span className={`badge ${statusBadgeClass(task.status)}`}>{task.status}</span>
                 </div>
                 <div className="col-md-3">
-                  <StatusSelect task={task} onChange={changeTaskStatus} small />
+                  <StatusSelect task={task} onChange={changeStatus} small />
                 </div>
               </div>
             </li>

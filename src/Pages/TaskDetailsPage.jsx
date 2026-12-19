@@ -11,10 +11,11 @@ const priorityClass = {Low: "text-bg-success", Medium: "text-bg-warning", High: 
 
 function TaskDetailsPage() {
   const {taskId} = useParams();
-  const {courses, tasks, loading, error, changeTaskStatus} = useData();
+  const {courses, tasks, loading, error, editTask} = useData();
+  const changeStatus = (id, status) => editTask(id, {status});
 
   if (loading) return <Loader message="Loading task..." />;
-  if (error) return <ErrorMessage message={error} />;
+  if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />;
 
   // URL params are text, so compare as numbers
   const task = tasks.find((t) => Number(taskId) === t.id);
@@ -57,7 +58,7 @@ function TaskDetailsPage() {
 
           <div className="form-label fw-semibold">Change status</div>
           <div style={{maxWidth: 260}}>
-            <StatusSelect task={task} onChange={changeTaskStatus} />
+            <StatusSelect task={task} onChange={changeStatus} />
           </div>
         </div>
       </div>
