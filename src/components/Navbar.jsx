@@ -1,6 +1,8 @@
 import {NavLink} from "react-router";
+import {useTheme} from "../context/ThemeContext";
 
 export default function Navbar() {
+  const {theme, toggleTheme} = useTheme();
   return (
     <nav className="navbar bg-body-tertiary mb-4">
       <div className="container">
@@ -18,6 +20,9 @@ export default function Navbar() {
           <NavLink className="nav-link" to="/profile">
             Profile
           </NavLink>
+          <button className="btn btn-outline-secondary btn-sm" onClick={toggleTheme}>
+            {theme === "light" ? "Dark mode" : "Light mode"}
+          </button>
         </div>
       </div>
     </nav>
