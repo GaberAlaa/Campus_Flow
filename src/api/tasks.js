@@ -1,4 +1,3 @@
-// Task requests; components never call Axios directly
 import {api} from "./client";
 
 const stamp = (data) => ({...data, updatedAt: new Date().toISOString()});
