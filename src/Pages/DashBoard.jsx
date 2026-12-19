@@ -4,7 +4,6 @@ import Loader from "../components/Loader";
 import ErrorMessage from "../components/ErrorMessage";
 import StatCard from "../components/Dashboard/StatCard";
 import TaskListCard from "../components/Dashboard/TaskListCard";
-import QuickLinks from "../components/Dashboard/QuickLinks";
 
 export default function DashboardPage() {
   const {courses, tasks, loading, error} = useData();
@@ -53,8 +52,6 @@ export default function DashboardPage() {
           <TaskListCard title="Recently updated" tasks={recent} courses={courses} dateField="updatedAt" emptyText="No tasks yet." />
         </div>
       </div>
-
-      <QuickLinks />
     </>
   );
 }

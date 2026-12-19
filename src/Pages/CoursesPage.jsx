@@ -3,7 +3,8 @@ import { useData } from "../context/Datacontext.jsx";
 import CourseCard from "../components/CourseCard";
 import CourseForm from "../components/CourseForm";
 import ConfirmModal from "../components/ConfirmModal";
-import "./CoursesPage.css";
+import Loader from "../components/Loader";
+import ErrorMessage from "../components/ErrorMessage";
 
 export default function CoursesPage() {
   const {
@@ -22,8 +23,8 @@ export default function CoursesPage() {
   const [success, setSuccess] = useState("");
   const [actionError, setActionError] = useState("");
 
-  if (loading) return <p>Loading courses...</p>;
-  if (error) return <p>{error}</p>;
+  if (loading) return <Loader message="Loading courses..." />;
+  if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />;
 
   function getTaskCount(courseId) {
     return tasks.filter((t) => Number(t.courseId) === Number(courseId)).length;
@@ -73,16 +74,20 @@ export default function CoursesPage() {
   }
 
   return (
-    <div className="courses-page">
-      <div className="courses-header">
-        <h2>Courses</h2>
-        <button type="button" onClick={handleAddClick}>
+    <div className="pb-4">
+      <div className="d-flex justify-content-between align-items-center mb-4">
+        <h1 className="h3 mb-0">Courses</h1>
+        <button type="button" className="btn btn-primary" onClick={handleAddClick}>
           + Add Course
         </button>
       </div>
 
-      {success && <p className="feedback-success">{success}</p>}
-      {actionError && <p className="feedback-error">{actionError}</p>}
+      {success && (
+        <div className="alert alert-success" role="status">
+          {success}
+        </div>
+      )}
+      {actionError && <ErrorMessage message={actionError} />}
 
       {showForm && (
         <CourseForm
@@ -97,17 +102,20 @@ export default function CoursesPage() {
       )}
 
       {courses.length === 0 ? (
-        <p>No courses yet. Click "+ Add Course" to get started.</p>
+        <div className="border rounded p-4 text-center text-body-secondary">
+          No courses yet. Click &quot;+ Add Course&quot; to get started.
+        </div>
       ) : (
-        <div className="courses-grid">
+        <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
           {courses.map((course) => (
-            <CourseCard
-              key={course.id}
-              course={course}
-              taskCount={getTaskCount(course.id)}
-              onEdit={handleEditClick}
-              onDelete={setCourseToDelete}
-            />
+            <div className="col" key={course.id}>
+              <CourseCard
+                course={course}
+                taskCount={getTaskCount(course.id)}
+                onEdit={handleEditClick}
+                onDelete={setCourseToDelete}
+              />
+            </div>
           ))}
         </div>
       )}

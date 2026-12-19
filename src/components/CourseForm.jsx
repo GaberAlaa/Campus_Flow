@@ -31,54 +31,85 @@ export default function CourseForm({ initialData, onSubmit, onCancel }) {
   }
 
   return (
-    <form className="course-form" onSubmit={handleSubmit}>
-      <h3>{initialData ? "Edit Course" : "Add Course"}</h3>
+    <form className="card shadow-sm mb-4" onSubmit={handleSubmit}>
+      <div className="card-body">
+        <h3 className="h5 card-title mb-3">
+          {initialData ? "Edit Course" : "Add Course"}
+        </h3>
 
-      {error && <p className="form-error">{error}</p>}
+        {error && (
+          <div className="alert alert-danger py-2" role="alert">
+            {error}
+          </div>
+        )}
 
-      <label>
-        Course Name
-        <input
-          ref={nameInputRef}
-          type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
-      </label>
+        <div className="row g-3">
+          <div className="col-md-6">
+            <label htmlFor="course-name" className="form-label">
+              Course Name
+            </label>
+            <input
+              id="course-name"
+              ref={nameInputRef}
+              type="text"
+              className="form-control"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+          </div>
 
-      <label>
-        Course Code
-        <input
-          type="text"
-          value={code}
-          onChange={(e) => setCode(e.target.value)}
-        />
-      </label>
+          <div className="col-md-3">
+            <label htmlFor="course-code" className="form-label">
+              Course Code
+            </label>
+            <input
+              id="course-code"
+              type="text"
+              className="form-control"
+              value={code}
+              onChange={(e) => setCode(e.target.value)}
+            />
+          </div>
 
-      <label>
-        Instructor
-        <input
-          type="text"
-          value={instructor}
-          onChange={(e) => setInstructor(e.target.value)}
-        />
-      </label>
+          <div className="col-md-3">
+            <label htmlFor="course-instructor" className="form-label">
+              Instructor
+            </label>
+            <input
+              id="course-instructor"
+              type="text"
+              className="form-control"
+              value={instructor}
+              onChange={(e) => setInstructor(e.target.value)}
+            />
+          </div>
 
-      <label>
-        Description
-        <textarea
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-        />
-      </label>
+          <div className="col-12">
+            <label htmlFor="course-description" className="form-label">
+              Description
+            </label>
+            <textarea
+              id="course-description"
+              className="form-control"
+              rows={3}
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+            />
+          </div>
+        </div>
 
-      <div className="form-actions">
-        <button type="submit">
-          {initialData ? "Save Changes" : "Add Course"}
-        </button>
-        <button type="button" onClick={onCancel}>
-          Cancel
-        </button>
+        <div className="d-flex gap-2 mt-3">
+          <button type="submit" className="btn btn-primary">
+            {initialData ? "Save Changes" : "Add Course"}
+          </button>
+          <button
+            type="button"
+            className="btn btn-outline-secondary"
+            onClick={onCancel}
+          >
+            Cancel
+          </button>
+        </div>
       </div>
     </form>
   );
