@@ -19,6 +19,8 @@ export default function CoursesPage() {
   const [showForm, setShowForm] = useState(false);
   const [editingCourse, setEditingCourse] = useState(null);
   const [courseToDelete, setCourseToDelete] = useState(null);
+  const [success, setSuccess] = useState("");
+  const [actionError, setActionError] = useState("");
 
   if (loading) return <p>Loading courses...</p>;
   if (error) return <p>{error}</p>;
@@ -28,28 +30,46 @@ export default function CoursesPage() {
   }
 
   function handleAddClick() {
+    setSuccess("");
+    setActionError("");
     setEditingCourse(null);
     setShowForm(true);
   }
 
   function handleEditClick(course) {
+    setSuccess("");
+    setActionError("");
     setEditingCourse(course);
     setShowForm(true);
   }
 
   async function handleFormSubmit(data) {
-    if (editingCourse) {
-      await updateCourse(editingCourse.id, data);
-    } else {
-      await addCourse(data);
+    try {
+      setActionError("");
+      if (editingCourse) {
+        await updateCourse(editingCourse.id, data);
+        setSuccess("Course updated successfully.");
+      } else {
+        await addCourse(data);
+        setSuccess("Course added successfully.");
+      }
+      setShowForm(false);
+      setEditingCourse(null);
+    } catch {
+      setActionError("Failed to save course. Please try again.");
     }
-    setShowForm(false);
-    setEditingCourse(null);
   }
 
   async function handleConfirmDelete() {
-    await deleteCourse(courseToDelete.id);
-    setCourseToDelete(null);
+    try {
+      setActionError("");
+      await deleteCourse(courseToDelete.id);
+      setSuccess("Course deleted successfully.");
+    } catch {
+      setActionError("Failed to delete course. Please try again.");
+    } finally {
+      setCourseToDelete(null);
+    }
   }
 
   return (
@@ -60,6 +80,9 @@ export default function CoursesPage() {
           + Add Course
         </button>
       </div>
+
+      {success && <p className="feedback-success">{success}</p>}
+      {actionError && <p className="feedback-error">{actionError}</p>}
 
       {showForm && (
         <CourseForm
