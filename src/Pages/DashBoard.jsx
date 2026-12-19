@@ -1,5 +1,5 @@
 // Dashboard: totals, tasks by status, upcoming deadlines, recent updates, quick links
-import {useData} from "../context/DataContext";
+import {useData} from "../context/Datacontext.jsx";
 import Loader from "../components/Loader";
 import ErrorMessage from "../components/ErrorMessage";
 import StatCard from "../components/Dashboard/StatCard";
