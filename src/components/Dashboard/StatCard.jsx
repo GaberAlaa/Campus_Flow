@@ -1,3 +1,4 @@
+// A card showing one number with a label
 export default function StatCard({title, value}) {
   return (
     <div className="card text-center shadow-sm">
