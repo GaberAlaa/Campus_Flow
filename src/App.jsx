@@ -1,8 +1,20 @@
+import {Route, Routes} from "react-router";
+import DashBoard from "./Pages/DashBoard";
+import Layout from "./layouts/Layout";
+import NotFound from "./Pages/NotFound";
 function App() {
   return (
-    <button type="button" class="btn btn-primary">
-      Primary
-    </button>
+    <>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<DashBoard />} />
+          <Route path="courses" element={<p>Courses (coming soon)</p>} />
+          <Route path="tasks" element={<p>Tasks (coming soon)</p>} />
+          <Route path="profile" element={<p>Profile (coming soon)</p>} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </>
   );
 }
 
